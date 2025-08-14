@@ -8,5 +8,3 @@ __pycache__/
 *.log
 .DS_Store
 .ipynb_checkpoints/
-*.csv
-*.xlsx
