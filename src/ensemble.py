@@ -7,7 +7,7 @@ from sklearn.metrics import adjusted_rand_score
 
 def coassociation_matrix(labelings: List[np.ndarray]) -> np.ndarray:
     """
-    Build a co-association matrix: fraction of methods that place each pair in the same cluster.
+    Build's a co-association matrix: fraction of methods that place each pair in the same cluster.
     Ignores comparisons where either sample is labeled -1 (noise).
     """
     L = [np.asarray(l) for l in labelings]

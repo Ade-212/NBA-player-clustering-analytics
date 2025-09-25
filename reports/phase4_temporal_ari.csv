@@ -1,0 +1,8 @@
+feature_space,label_col,temporal_ari
+consensus,cluster_gmm_cons,0.193036413584052
+consensus,cluster_hier_cons,0.22445963094562452
+consensus,cluster_dbscan_cons,0.4485368130158271
+consensus,cluster_consensus,0.17913316039044644
+ae,cluster_gmm_ae,0.23904983441836064
+ae,cluster_hier_ae,0.20273960153222437
+ae,cluster_dbscan_ae,0.24522787285127878

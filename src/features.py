@@ -35,16 +35,14 @@ def _to_rank(series: pd.Series, higher_is_better: bool = True) -> pd.Series:
     """Convert a score series into ranks (1 = best). Handles ties via average rank."""
     s = series.copy()
     if higher_is_better:
-        # higher score -> better rank
+        # higher score = better rank
         return (-s).rank(method='average')
     else:
-        # lower score -> better rank
         return s.rank(method='average')
     
 def rfe_ranks(X: pd.DataFrame, y: pd.Series) -> pd.Series:
     """Return full-length RFE ranks (1 = best) using a RandomForest estimator."""
     est = RandomForestRegressor(n_estimators=200, random_state=42, n_jobs=-1)
-    # Select ~30% as a working subset during fitting; RFE still yields full ranks
     n_select = max(1, int(0.3 * X.shape[1]))
     sel = RFE(estimator=est, n_features_to_select=n_select, step=0.1)
     sel.fit(X, y)

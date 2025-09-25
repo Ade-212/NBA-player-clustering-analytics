@@ -24,12 +24,10 @@ def era_position_impute_auto(df: pd.DataFrame,
     respecting era (season) and position.
     This function fills missing values for stats that were introduced in specific seasons
 
-    The registry below encodes first recorded seasons (start_year) for common stats.
-
     Parameters
     df : pd.DataFrame
     season_col : str
-        Name of the season column (numeric year, e.g., 1973, 1980, ...).
+        Name of the season column (numeric year)
     pos_col : str
         Name of the position column.
     lookahead_years : int
@@ -48,7 +46,6 @@ def era_position_impute_auto(df: pd.DataFrame,
     out = df.copy()
 
     # Registry of stats with known first recorded seasons
-    # (NBA: steals/blocks/ORB/DRB split in 1973-74 ~ use 1973; 3PT in 1979-80 ~ use 1979)
     registry = [
         # Advanced % stats
         {"col": "stl_percent", "start_year": 1973},
@@ -57,7 +54,7 @@ def era_position_impute_auto(df: pd.DataFrame,
         {"col": "drb_percent", "start_year": 1973},
         {"col": "x3p_ar",      "start_year": 1979},
 
-        # Per-game stats (if used downstream)
+        # Per-game stats
         {"col": "stl_per_game","start_year": 1973},
         {"col": "blk_per_game","start_year": 1973},
         {"col": "orb_per_game","start_year": 1973},

@@ -36,7 +36,7 @@ def evaluate_clustering(X: pd.DataFrame | np.ndarray, labels: np.ndarray) -> Dic
     }
 
 
-# ---------- Gaussian Mixture ----------
+# Gaussian Model
 def fit_gmm(
     X: pd.DataFrame | np.ndarray,
     n_components_list: List[int],
@@ -55,7 +55,7 @@ def fit_gmm(
     return out
 
 
-# ---------- Hierarchical (Ward / others) ----------
+# Hierarchical (Ward)
 def fit_hierarchical(
     X: pd.DataFrame | np.ndarray,
     n_clusters_list: List[int],
@@ -68,7 +68,7 @@ def fit_hierarchical(
         X_ = StandardScaler().fit_transform(X_)
     out: Dict[int, ClusteringResult] = {}
     for k in n_clusters_list:
-        # sklearn >=1.2: metric param, else affinity
+        # metric param, else affinity
         try:
             model = AgglomerativeClustering(n_clusters=k, linkage=linkage, metric=metric)
         except TypeError:
@@ -78,13 +78,13 @@ def fit_hierarchical(
     return out
 
 
-# ---------- DBSCAN (ε sweep) ----------
+# DBSCAN (ε sweep) 
 def kdist_eps_grid(
     X: pd.DataFrame | np.ndarray, min_samples: int = 5, quantiles: Tuple[float, float] = (0.10, 0.90), steps: int = 12
 ) -> List[float]:
     """Heuristic grid for eps using k-distance curve (k=min_samples)."""
     X_ = _to_array(X)
-    X_ = StandardScaler().fit_transform(X_)  # DBSCAN is scale-sensitive
+    X_ = StandardScaler().fit_transform(X_)  
     nn = NearestNeighbors(n_neighbors=min_samples)
     nn.fit(X_)
     dists, _ = nn.kneighbors(X_)
